@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js"></script><title>A recipe shared from Athro</title>
+<meta property="og:title" content="A recipe shared from Athro"><meta property="og:description" content="Open it in Athro to save it to your recipes."></head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="brand-mark">A</span>Athro</a><nav><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav></header>
+<main class="share">
+  <div class="card" id="recipe" hidden>
+    <p class="eyebrow">Recipe shared from Athro</p>
+    <h1 id="title"></h1>
+    <p class="sub" id="servings"></p>
+    <p class="eyebrow">Per serving</p>
+    <div class="macros">
+      <div class="macro"><b id="kcal"></b><span>kcal</span></div>
+      <div class="macro"><b id="protein"></b><span>protein</span></div>
+      <div class="macro"><b id="carbs"></b><span>carbs</span></div>
+      <div class="macro"><b id="fat"></b><span>fat</span></div>
+    </div>
+    <p class="eyebrow">Ingredients</p>
+    <ul class="list" id="ingredients"></ul>
+    <div class="actions">
+      <a class="btn btn-primary" id="open-app" href="#">Open in Athro</a>
+      <a class="btn btn-ghost" id="get-app" href="#">Get Athro on the App Store</a><p class="note" id="soon" hidden>Athro is coming soon to the App Store.</p>
+    </div>
+  </div>
+  <div class="card err" id="bad" hidden><h1>This link is incomplete</h1><p>Ask your friend to share the recipe again.</p></div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const raw = param("data");
+  const r = decodeData(raw);
+  if (!r || typeof r.title !== "string" || !Array.isArray(r.ingredients)) { el("bad").hidden = false; return; }
+  const servings = Math.max(Number(r.servings) || 1, 1);
+  const sum = k => r.ingredients.reduce((a, i) => a + (Number(i[k]) || 0), 0);
+  text("title", r.title.slice(0, 120));
+  document.title = r.title.slice(0, 80) + " · Athro recipe";
+  text("servings", servings === 1 ? "Makes 1 serving" : "Makes " + +servings.toFixed(1) + " servings");
+  text("kcal", Math.round(sum("calories") / servings));
+  text("protein", Math.round(sum("proteinG") / servings) + "g");
+  text("carbs", Math.round(sum("carbsG") / servings) + "g");
+  text("fat", Math.round(sum("fatG") / servings) + "g");
+  const list = el("ingredients");
+  r.ingredients.slice(0, 60).forEach(i => {
+    const li = document.createElement("li");
+    const a = document.createElement("span"); a.textContent = String(i.name || "").slice(0, 80);
+    const b = document.createElement("span"); b.textContent = (Number(i.weightG) > 0 ? Math.round(i.weightG) + " g · " : "") + Math.round(Number(i.calories) || 0) + " kcal";
+    li.append(a, b); list.append(li);
+  });
+  setupOpenButton("athro://recipe?data=" + encodeURIComponent(raw));
+  el("recipe").hidden = false;
+});
+</script>
+</body></html>

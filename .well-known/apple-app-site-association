@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["33XW2F6H8F.com.adrianmoreno.athro"],
+        "components": [
+          { "/": "/recipe/*", "comment": "Shared recipes" },
+          { "/": "/refer/*",  "comment": "Referral invites" },
+          { "/": "/add/*",    "comment": "Add-friend links and QR codes" }
+        ]
+      }
+    ]
+  }
+}

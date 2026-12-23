@@ -53,7 +53,7 @@
 <p>Other Athro users can see your display name, username and picture. Your friends can see what you share with them. Post text, names and usernames are checked by an automatic word filter before they're shared. This information is deleted when you use Delete account &amp; data.</p>
 
 <h2>4. AI features (OpenAI)</h2>
-<p>When you use the AI Trainer, AI Nutrition Coach, photo food logging, menu scanning, voice or text food logging, recipe import, or "Paste or say a workout", Athro sends the content needed for that request to OpenAI. That can include your meal or menu photo, your message or pasted text, a recipe web page, and the profile details needed for useful advice (such as age, sex, height, weight, goal, targets and dietary restrictions). We do not send your name, email, username, Apple Health data, GLP-1 logs, cycle tracking or pregnancy status.</p>
+<p>When you use the AI Trainer, AI Nutrition Coach, photo food logging, menu scanning, voice or text food logging, recipe import, or "Paste or say a workout", Athro sends the content needed for that request to OpenAI, through Athro's own relay on Cloudflare (ai.athro.net), which passes the request on without storing what it contains. That can include your meal or menu photo, your message or pasted text, a recipe web page, and the profile details needed for useful advice (such as age, sex, height, weight, goal, targets and dietary restrictions). We do not send your name, email, username, Apple Health data, GLP-1 logs, cycle tracking or pregnancy status.</p>
 <p>For voice logging, your speech is turned into text by Apple's speech recognition, on your iPhone when your device supports it; only the text goes to OpenAI. OpenAI processes requests under its API terms, which don't allow API data to be used to train its models by default, and it may keep requests for a limited time to monitor for abuse. You can choose whether coaching features use your data in Settings → Privacy &amp; Data → AI data processing.</p>
 <p>AI answers and photo estimates can be wrong. They are labelled as estimates in the app.</p>
 
@@ -90,7 +90,7 @@
 <p>Athro is for adults 18 and older. It includes calorie targets, fasting tools and medication tracking that aren't appropriate for children or teenagers. We don't knowingly collect information from anyone under 18. If you believe someone under 18 has used Athro, email us and we'll help delete their information.</p>
 
 <h2>14. Security</h2>
-<p>Data on your iPhone is protected by iOS, and you can turn on a Face ID or PIN lock in Athro's Settings. Information sent to iCloud, OpenAI and food databases travels over encrypted connections. No system is perfectly secure, but we keep the amount of information that leaves your device as small as we can.</p>
+<p>Data on your iPhone is protected by iOS, and you can turn on a Face ID or PIN lock in Athro's Settings. Information sent to iCloud, Athro's AI relay, OpenAI and food databases travels over encrypted connections. No system is perfectly secure, but we keep the amount of information that leaves your device as small as we can.</p>
 
 <h2>15. Changes to this policy</h2>
 <p>If we change this policy, we'll update the date at the top. Important changes will also be noted in the app.</p>

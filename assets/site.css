@@ -1,7 +1,7 @@
 /* Athro: alpine night, summit light. Font: Bricolage Grotesque (SIL OFL 1.1, see fonts/OFL.txt). */
 @font-face {
   font-family: "Bricolage Grotesque";
-  src: url("/assets/fonts/bricolage.woff2?v=8") format("woff2");
+  src: url("/assets/fonts/bricolage.woff2?v=9") format("woff2");
   font-weight: 200 800;
   font-stretch: 75% 100%;
   font-display: swap;
@@ -658,5 +658,16 @@ footer { border-top: 0; background: linear-gradient(180deg, transparent, rgba(25
     @keyframes glow-in { from { opacity: 0.15; transform: scaleY(0.9); } to { opacity: 1; transform: none; } }
     .cycle::before, .offer::before { animation: tint-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
     @keyframes tint-in { from { opacity: 0; } to { opacity: 1; } }
+  }
+}
+
+/* "Train more, eat more." stays a solid amber band with crisp edges */
+.plan { background: var(--amber); }
+.plan::before { content: none; }
+.plan-inner { padding-block: clamp(72px, 10vw, 140px); }
+.plan + .feature { padding-top: clamp(80px, 11vw, 150px); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .plan { animation: dawn linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   }
 }

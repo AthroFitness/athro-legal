@@ -54,13 +54,34 @@ function setupOffer() {
     document.body.classList.remove("has-offer");
     return false;
   }
-  const count = el("offer-count");
-  if (count) {
-    const days = Math.ceil((OFFER_ENDS - Date.now()) / 86400000);
-    count.textContent = days <= 1 ? "Last day" : days + " days left";
-    count.hidden = false;
-  }
+  startTimer();
   return true;
+}
+
+// Live countdown to the end of the offer. Updates every second; the banner shows days,
+// hours and minutes. When it reaches zero the offer is removed without a reload.
+function startTimer() {
+  const box = el("offer-timer");
+  const bar = el("offer-bar-end");
+  const units = box ? Object.fromEntries([...box.querySelectorAll("[data-u]")].map(n => [n.dataset.u, n])) : {};
+  const pad = n => String(n).padStart(2, "0");
+  if (box) box.hidden = false;
+  function tick() {
+    const left = OFFER_ENDS - Date.now();
+    if (left <= 0) { setupOffer(); const s = el("snow"); if (s) s.remove(); return; }
+    const t = Math.floor(left / 1000);
+    const v = { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
+    for (const k in units) {
+      const txt = pad(v[k]);
+      if (units[k].textContent !== txt) {
+        units[k].textContent = txt;
+        units[k].classList.remove("tick"); void units[k].offsetWidth; units[k].classList.add("tick");
+      }
+    }
+    if (bar) bar.textContent = "Ends in " + (v.d ? v.d + "d " : "") + v.h + "h " + pad(v.m) + "m";
+    setTimeout(tick, 1000 - (Date.now() % 1000) + 10);
+  }
+  tick();
 }
 
 // Light snowfall on a canvas behind nothing interactive. Off with Reduce Motion,

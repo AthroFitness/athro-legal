@@ -97,18 +97,18 @@
 }
 </script>
 <meta name="theme-color" content="#0a0c11">
-<link rel="preload" href="/assets/fonts/bricolage.woff2?v=5" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage.woff2?v=6" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=5">
-<script src="/assets/site.js?v=5" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=6">
+<script src="/assets/site.js?v=6" defer></script>
 </head>
 <body class="home has-offer">
 <a class="skip" href="#main">Skip to content</a>
 <div class="trail" aria-hidden="true"></div>
 <canvas class="snow" id="snow" aria-hidden="true"></canvas>
-<a class="offer-bar" id="offer-bar" href="#offer"><span>New Year offer: Pro from $6.99 your first month</span> <span class="offer-bar-end">Ends Jan 31</span></a>
+<a class="offer-bar" id="offer-bar" href="#offer"><span>New Year offer: Pro from $6.99 your first month</span> <span class="offer-bar-end" id="offer-bar-end">Ends Jan 31</span></a>
 <header class="top">
   <a class="brand" href="/" aria-label="Athro home"><span class="brand-mark" aria-hidden="true">A</span>Athro</a>
   <nav aria-label="Main">
@@ -247,7 +247,13 @@
     <div class="offer-inner">
       <h2 id="offer-h">New Year offer</h2>
       <p class="lede">Start the year with Athro Pro for less. Intro prices for new subscribers, through January 31.</p>
-      <p class="offer-count" id="offer-count" hidden></p>
+      <div class="timer" id="offer-timer" role="timer" aria-label="Time left in the New Year offer" hidden>
+        <div class="unit"><b data-u="d">00</b><span>days</span></div>
+        <div class="unit"><b data-u="h">00</b><span>hours</span></div>
+        <div class="unit"><b data-u="m">00</b><span>min</span></div>
+        <div class="unit"><b data-u="s">00</b><span>sec</span></div>
+      </div>
+      <p class="timer-note">Ends 11:59 PM on January 31, US Pacific time</p>
       <div class="offer-cards">
         <article class="price-card">
           <span class="ribbon" aria-hidden="true">New Year</span>

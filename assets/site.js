@@ -54,7 +54,7 @@ function setupOffer() {
     document.body.classList.remove("has-offer");
     return false;
   }
-  startTimer();
+  if (el("offer-timer") || el("offer-bar-end")) startTimer();
   return true;
 }
 
@@ -128,7 +128,40 @@ function startSnow() {
   requestAnimationFrame(frame);
 }
 
+// Header: hides while scrolling down, comes back on any scroll up, and gets a solid
+// background once the page has moved. The Athro logo returns to the top on the homepage.
+function setupHeader() {
+  const top = document.querySelector(".top");
+  if (!top) return;
+  let last = scrollY, ticking = false;
+  function update() {
+    const y = Math.max(0, scrollY);
+    const d = y - last;
+    top.classList.toggle("scrolled", y > 8);
+    if (y < 120) top.classList.remove("hide");
+    else if (d > 6) top.classList.add("hide");
+    else if (d < -6) top.classList.remove("hide");
+    if (Math.abs(d) > 6 || y < 120) last = y;
+    ticking = false;
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+
+  const brand = top.querySelector(".brand");
+  const onHome = location.pathname === "/" || location.pathname === "/index.html";
+  if (brand && onHome) {
+    brand.addEventListener("click", e => {
+      e.preventDefault();
+      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+      if (location.hash) history.replaceState(null, "", "/");
+      brand.blur();
+    });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  setupHeader();
   if (setupOffer()) startSnow(); else { const s = el("snow"); if (s) s.remove(); }
   setupGetButton();
   const year = el("year");

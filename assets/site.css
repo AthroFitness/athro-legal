@@ -1,7 +1,7 @@
 /* Athro: alpine night, summit light. Font: Bricolage Grotesque (SIL OFL 1.1, see fonts/OFL.txt). */
 @font-face {
   font-family: "Bricolage Grotesque";
-  src: url("/assets/fonts/bricolage.woff2?v=3") format("woff2");
+  src: url("/assets/fonts/bricolage.woff2?v=4") format("woff2");
   font-weight: 200 800;
   font-stretch: 75% 100%;
   font-display: swap;
@@ -59,10 +59,10 @@ p, li, dd { text-wrap: pretty; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 760; font-stretch: 100%; font-size: 20px; letter-spacing: -0.02em; }
 .brand-mark {
-  width: 30px; height: 30px; font-size: 0; color: transparent; flex: none;
-  background: var(--amber);
-  -webkit-mask: url("/assets/img/mark.svg") center / contain no-repeat;
-  mask: url("/assets/img/mark.svg") center / contain no-repeat;
+  width: 31px; height: 22px; font-size: 0; color: transparent; flex: none;
+  background: var(--text);
+  -webkit-mask: url("/assets/img/athro-symbol.svg") center / contain no-repeat;
+  mask: url("/assets/img/athro-symbol.svg") center / contain no-repeat;
 }
 .top nav { display: flex; gap: 4px; }
 .top nav a {
@@ -392,3 +392,6 @@ main { overflow-x: clip; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
   }
 }
+
+.close-symbol { display: block; width: 64px; height: 46px; margin-bottom: 28px; background: var(--amber);
+  -webkit-mask: url("/assets/img/athro-symbol.svg") center / contain no-repeat; mask: url("/assets/img/athro-symbol.svg") center / contain no-repeat; }

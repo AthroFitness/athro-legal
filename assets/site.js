@@ -21,18 +21,20 @@ function decodeData(b64url) {
   } catch (e) { return null; }
 }
 
-// "Get Athro" button: the App Store when live, otherwise a quiet "coming soon".
+// "Get Athro" buttons: the App Store when live, otherwise a quiet "coming soon".
 function setupGetButton() {
-  const btn = el("get-app");
-  const soon = el("soon");
-  if (!btn) return;
-  if (APP_STORE_URL) {
-    btn.href = APP_STORE_URL;
-    if (soon) soon.remove();
-  } else {
-    btn.remove();
-    if (soon) soon.hidden = false;
-  }
+  [["get-app", "soon"], ["get-app-2", "soon-2"]].forEach(([b, s]) => {
+    const btn = el(b);
+    const soon = el(s);
+    if (!btn) return;
+    if (APP_STORE_URL) {
+      btn.href = APP_STORE_URL;
+      if (soon) soon.remove();
+    } else {
+      btn.remove();
+      if (soon) soon.hidden = false;
+    }
+  });
 }
 
 // "Open in Athro": the app's own link scheme (used when the page was opened in a browser

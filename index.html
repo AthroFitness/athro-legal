@@ -3,35 +3,173 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Athro — Workout, Macro &amp; Calorie Coach</title>
+<title>Athro: Workout, Macro &amp; Calorie Coach for iPhone</title>
 <meta name="description" content="Athro is your workout log, food tracker and coach in one app. Train, eat and recover with one plan that connects everything you do.">
-<meta property="og:title" content="Athro — Workout, Macro &amp; Calorie Coach">
+<meta property="og:title" content="Athro: Workout, Macro &amp; Calorie Coach">
 <meta property="og:description" content="Your workout log, food tracker and coach in one app.">
+<meta name="theme-color" content="#0a0c11">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 </head>
-<body>
-<header class="top"><a class="brand" href="/"><span class="brand-mark">A</span>Athro</a><nav><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/health-data.html">Health Data Privacy</a></nav></header>
-<section class="hero">
-  <h1>Train, eat and recover with one plan.</h1>
-  <p>Athro is your workout log, food tracker and coach in one app, for iPhone.</p>
-  <div class="btn-row">
-    <a class="btn btn-primary" id="get-app" href="#">Get Athro on the App Store</a>
-  </div>
-  <p class="soon" id="soon" hidden>Coming soon to the App Store.</p>
-  <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 120 L0 78 L160 40 L290 70 L420 22 L560 64 L700 30 L860 72 L1000 18 L1150 60 L1290 34 L1440 66 L1440 120 Z" fill="#12151c"/>
-    <path d="M0 120 L0 96 L200 70 L360 92 L520 62 L700 94 L880 66 L1060 96 L1240 70 L1440 92 L1440 120 Z" fill="#0d0f14"/>
-  </svg>
-</section>
-<main class="wrap">
-  <div class="features">
-    <div class="feature"><div class="ico">◆</div><h3>Train with a plan</h3><p>Log sets, reps and weight fast, with rest timers and last session's numbers right there. Build your own splits or get one made for your goal.</p></div>
-    <div class="feature"><div class="ico">●</div><h3>Calories and macros</h3><p>Search foods, scan barcodes or snap a photo. Targets are set from your body and goal, and grow on days you train.</p></div>
-    <div class="feature"><div class="ico">▲</div><h3>Your day at a glance</h3><p>Today shows what to eat next, what to train and how your week is going, with Apple Health and widgets.</p></div>
-    <div class="feature"><div class="ico">✦</div><h3>Train with friends</h3><p>Add friends, run duels, share splits and recipes, and work out together live in a party.</p></div>
-  </div>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Athro home"><span class="brand-mark" aria-hidden="true">A</span>Athro</a>
+  <nav aria-label="Main">
+    <a class="nav-section" href="#train">Train</a>
+    <a class="nav-section" href="#eat">Eat</a>
+    <a class="nav-section" href="#friends">Friends</a>
+    <a class="nav-section" href="#pro">Pro</a>
+    <a href="/support.html">Support</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Train, eat and recover with one&nbsp;plan.</h1>
+      <p class="lede">Athro is your workout log, food tracker and coach in one app, for iPhone.</p>
+      <div class="cta">
+        <a class="btn btn-primary" id="get-app" href="#">Get Athro on the App Store</a>
+        <p class="soon" id="soon" hidden>Coming soon to the App&nbsp;Store</p>
+        <a class="btn btn-quiet" href="#train">See what’s inside</a>
+      </div>
+    </div>
+    <figure class="hero-phone">
+      <div class="phone"><img src="/assets/img/today.webp" width="720" height="1564" alt="The Athro Today screen: calories left, protein, carbs and fat, today’s lift and weight." fetchpriority="high"></div>
+    </figure>
+  </section>
+
+  <section class="plan" aria-labelledby="plan-h">
+    <div class="plan-inner">
+      <h2 id="plan-h">Train more, eat&nbsp;more.</h2>
+      <p>Your calorie budget grows on the days you train, using workouts from Athro and Apple Health.</p>
+    </div>
+  </section>
+
+  <section class="feature" id="train" aria-labelledby="train-h">
+    <figure class="feature-phone">
+      <div class="phone reveal"><img src="/assets/img/workout.webp" width="720" height="1564" loading="lazy" alt="A workout in progress: rest timer at 1:45, goblet squat sets with reps and weight."></div>
+    </figure>
+    <div class="feature-copy">
+      <h2 id="train-h">Train with a plan.</h2>
+      <p class="lede">Log sets, reps and weight fast, with rest timers and your last session’s numbers right there.</p>
+      <ul class="points">
+        <li>Build your own splits or let the AI trainer make one for your goal</li>
+        <li>See personal records, weekly sets per muscle and strength charts</li>
+        <li>Repeat a past workout in one tap</li>
+        <li>Track runs, walks and hikes, outdoors or in</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature flip" id="eat" aria-labelledby="eat-h">
+    <figure class="feature-phone">
+      <div class="phone reveal"><img src="/assets/img/nutrition.webp" width="720" height="1564" loading="lazy" alt="The Nutrition screen: calories left, macros, and breakfast and lunch logged."></div>
+    </figure>
+    <div class="feature-copy">
+      <h2 id="eat-h">Count calories and macros.</h2>
+      <p class="lede">Search foods, scan barcodes, or snap a photo of your meal.</p>
+      <ul class="points">
+        <li>Protein, carbs, fat and water against targets set from your body and goal</li>
+        <li>Save meals and recipes, and copy a past day’s food to today</li>
+        <li>Build a recipe once and log it by the serving</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="today" aria-labelledby="today-h">
+    <div class="today-copy">
+      <h2 id="today-h">Your day at a glance.</h2>
+      <p class="lede">The Today tab shows what to eat next, what to train, and how your week is going.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Readiness</dt><dd>A note built from your sleep and resting heart rate in Apple Health.</dd></div>
+      <div><dt>Weight trend</dt><dd>Smooths daily ups and downs so you see real progress.</dd></div>
+      <div><dt>Widgets</dt><dd>On your Home Screen and Lock Screen.</dd></div>
+    </dl>
+  </section>
+
+  <section class="strip" aria-label="Screens from the app">
+    <ol class="strip-track">
+      <li><div class="phone"><img src="/assets/img/today.webp" width="720" height="1564" loading="lazy" alt=""></div><span>Today</span></li>
+      <li><div class="phone"><img src="/assets/img/train.webp" width="720" height="1564" loading="lazy" alt=""></div><span>Train</span></li>
+      <li><div class="phone"><img src="/assets/img/workout.webp" width="720" height="1564" loading="lazy" alt=""></div><span>Workout</span></li>
+      <li><div class="phone"><img src="/assets/img/nutrition.webp" width="720" height="1564" loading="lazy" alt=""></div><span>Nutrition</span></li>
+      <li><div class="phone"><img src="/assets/img/recipe.webp" width="720" height="1564" loading="lazy" alt=""></div><span>Recipes</span></li>
+      <li><div class="phone"><img src="/assets/img/cardio.webp" width="720" height="1564" loading="lazy" alt=""></div><span>Cardio</span></li>
+    </ol>
+  </section>
+
+  <section class="friends" id="friends" aria-labelledby="friends-h">
+    <div class="friends-copy">
+      <h2 id="friends-h">Duel a friend.</h2>
+      <p class="lede">Challenge friends to 7 or 14 day duels, cheer each other on, and see who trained today.</p>
+    </div>
+    <div class="scorecard">
+      <p class="scorecard-title">Ways to score</p>
+      <ol>
+        <li>Training on your plan</li>
+        <li>Hitting your calorie and macro targets</li>
+        <li>Drinking your water</li>
+        <li>Weighing in</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="glp" aria-labelledby="glp-h">
+    <h2 id="glp-h">On a GLP-1 medication? Keep it all in one place.</h2>
+    <div class="glp-grid">
+      <ul class="points">
+        <li>Log each dose and injection site, with reminders on the schedule your prescriber gave you</li>
+        <li>Check in on side effects and appetite next to what you eat</li>
+        <li>Keep protein in view on days when you’re not hungry</li>
+        <li>Make a PDF summary of your doses, weight and questions for your next appointment</li>
+      </ul>
+      <p class="glp-private">GLP-1 data stays on your iPhone and is never used for ads or AI.</p>
+    </div>
+  </section>
+
+  <section class="pro" id="pro" aria-labelledby="pro-h">
+    <div class="pro-copy">
+      <h2 id="pro-h">Free to use. Pro when you want more.</h2>
+      <p class="lede">Athro Pro is billed monthly or yearly through your Apple Account. Cancel anytime in your Apple Account settings.</p>
+    </div>
+    <ul class="pro-list">
+      <li>AI Trainer and AI Nutrition Coach, with monthly credits</li>
+      <li>AI photo and recipe import</li>
+      <li>Full micronutrient tracking and a nutrition score</li>
+      <li>Charts for a full year and all time</li>
+      <li>Unlimited saved workouts and recipes</li>
+      <li>GLP-1 medication tracking and appointment summaries</li>
+      <li>Cycle-aware calorie targets and PDF progress summaries</li>
+      <li>No ads</li>
+    </ul>
+  </section>
+
+  <section class="privacy" aria-labelledby="privacy-h">
+    <h2 id="privacy-h">Your health data is never used for&nbsp;ads.</h2>
+    <p>With your permission, Athro reads workouts, activity, steps, weight, water, sleep and resting heart rate from Apple Health, and saves workouts, weight, water and nutrition back to it.</p>
+    <p class="links"><a href="/privacy.html">Privacy Policy</a><a href="/health-data.html">Consumer Health Data Privacy Policy</a></p>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <h2 id="close-h">Start your plan on iPhone.</h2>
+    <div class="cta">
+      <a class="btn btn-primary" id="get-app-2" href="#">Get Athro on the App Store</a>
+      <p class="soon" id="soon-2" hidden>Coming soon to the App&nbsp;Store</p>
+    </div>
+    <p class="close-note">Questions? <a href="mailto:athrofitness@gmail.com">athrofitness@gmail.com</a></p>
+  </section>
 </main>
-<footer><div class="wrap"><div><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/health-data.html">Consumer Health Data Privacy Policy</a><a href="/terms.html">Terms</a></div><div>© <span id="year">2026</span> Adrian Moreno</div></div></footer>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Legal"><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/health-data.html">Consumer Health Data Privacy Policy</a><a href="/terms.html">Terms</a></nav>
+    <p>Athro offers general fitness and nutrition guidance and is not medical advice. Check with your doctor before starting a new diet or exercise program.</p>
+    <p>© <span id="year">2026</span> Adrian Moreno</p>
+  </div>
+</footer>
 </body>
 </html>

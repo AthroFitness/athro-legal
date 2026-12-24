@@ -1,7 +1,7 @@
 /* Athro: alpine night, summit light. Font: Bricolage Grotesque (SIL OFL 1.1, see fonts/OFL.txt). */
 @font-face {
   font-family: "Bricolage Grotesque";
-  src: url("/assets/fonts/bricolage.woff2?v=4") format("woff2");
+  src: url("/assets/fonts/bricolage.woff2?v=5") format("woff2");
   font-weight: 200 800;
   font-stretch: 75% 100%;
   font-display: swap;
@@ -395,3 +395,143 @@ main { overflow-x: clip; }
 
 .close-symbol { display: block; width: 64px; height: 46px; margin-bottom: 28px; background: var(--amber);
   -webkit-mask: url("/assets/img/athro-symbol.svg") center / contain no-repeat; mask: url("/assets/img/athro-symbol.svg") center / contain no-repeat; }
+
+/* ---------- New Year offer ---------- */
+:root { --sale: #e5484d; --gold: #f5cf7a; }
+.offer-bar {
+  position: relative; z-index: 6; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 12px;
+  min-height: 40px; padding: 8px var(--gutter); text-align: center;
+  background: var(--sale); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
+}
+.offer-bar-end { opacity: 0.85; font-weight: 500; }
+@media (hover: hover) { .offer-bar:hover span:first-child { text-decoration: underline; text-underline-offset: 0.2em; } }
+.home.has-offer .top { top: 40px; }
+@media (max-width: 520px) { .offer-bar { font-size: 13px; } .home.has-offer .top { top: 54px; } .home.has-offer .hero { padding-top: 116px; } }
+
+.offer {
+  position: relative; isolation: isolate; overflow: hidden;
+  max-width: none; margin: clamp(80px, 11vw, 150px) 0 0; padding: clamp(80px, 10vw, 130px) 0;
+  background:
+    radial-gradient(1.2px 1.2px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 68%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 46% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 78%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 81% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 62%, rgba(255,255,255,.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 84%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(70% 60% at 50% 110%, rgba(229, 72, 77, 0.28), transparent 70%),
+    radial-gradient(50% 50% at 50% 0%, rgba(245, 207, 122, 0.14), transparent 70%),
+    #0d0a12;
+  border-block: 1px solid rgba(245, 207, 122, 0.18);
+}
+.offer-inner { position: relative; max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); text-align: center; }
+.offer h2 {
+  font-size: clamp(52px, 9vw, 120px); font-stretch: 84%; font-weight: 800; letter-spacing: -0.035em; line-height: 0.92;
+  color: var(--gold); text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+.offer .lede { margin: 20px auto 0; max-width: 40ch; }
+.offer-count { margin: 18px 0 0; display: inline-block; padding: 8px 16px; border-radius: 999px; background: rgba(229, 72, 77, 0.16); color: #ffb3b5; font-weight: 640; font-variant-numeric: tabular-nums; }
+.offer-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 330px)); justify-content: center; gap: clamp(16px, 3vw, 28px); margin: 40px 0 0; text-align: left; }
+.price-card {
+  position: relative; overflow: hidden; padding: 28px 26px 26px; border-radius: 26px;
+  background: rgba(21, 24, 33, 0.92); border: 1px solid rgba(229, 72, 77, 0.55);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+}
+.price-card.best { border-color: var(--amber); }
+.price-card h3 { font-size: 24px; font-stretch: 92%; }
+.price { margin: 14px 0 4px; color: var(--sale); font-weight: 700; font-size: 20px; }
+.price b { font-size: clamp(40px, 5vw, 54px); font-stretch: 86%; font-weight: 800; letter-spacing: -0.03em; margin-right: 4px; color: #ff5a60; }
+.was { margin: 0; color: var(--muted); font-size: 15px; }
+.was s { color: var(--faint); margin-right: 8px; }
+.save { display: inline-block; margin: 18px 0 0; padding: 6px 12px; border-radius: 10px; background: var(--sale); color: #fff; font-weight: 700; font-size: 15px; }
+.ribbon {
+  position: absolute; top: 22px; right: -42px; width: 160px; padding: 6px 0; transform: rotate(45deg);
+  background: var(--sale); color: #fff; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: 0 6px 12px -6px rgba(0,0,0,.6);
+}
+.fine { margin: 28px auto 0; max-width: 62ch; color: var(--faint); font-size: 14px; }
+@media (max-width: 640px) { .offer-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* Decorations: fireworks, streamers */
+.offer-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.burst { position: absolute; fill: none; stroke-linecap: round; stroke-width: 3; }
+.burst path { stroke: var(--gold); }
+.burst .b2 { stroke: var(--sale); stroke-width: 2.4; }
+.burst-a { width: clamp(120px, 16vw, 220px); left: 4%; top: 8%; }
+.burst-b { width: clamp(100px, 13vw, 180px); right: 5%; top: 18%; }
+.burst-b path { stroke: var(--amber-soft); }
+.burst-c { width: clamp(70px, 8vw, 110px); right: 18%; bottom: 10%; }
+.burst-c path { stroke: #ffb3b5; }
+.streamers { position: absolute; left: 0; top: 0; width: 100%; height: 120px; fill: none; stroke-width: 2.5; stroke-dasharray: 2 10; stroke-linecap: round; }
+.streamers path { stroke: var(--gold); opacity: .55; }
+.streamers .s2 { stroke: var(--sale); opacity: .5; }
+@media (max-width: 640px) { .burst-a { left: -8%; top: 2%; } .burst-b { right: -6%; top: 4%; } .burst-c { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .burst g { transform-origin: 0 0; animation: pop 3.6s var(--ease-out) infinite; }
+  .burst-b g { animation-delay: 1.2s; }
+  .burst-c g { animation-delay: 2.3s; }
+  @keyframes pop {
+    0% { transform: scale(0.3); opacity: 0; }
+    12% { opacity: 1; }
+    55% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.12); opacity: 0; }
+  }
+  .streamers path { animation: march 9s linear infinite; }
+  .streamers .s2 { animation-duration: 12s; animation-direction: reverse; }
+  @keyframes march { to { stroke-dashoffset: -240; } }
+}
+
+/* ---------- Snow ---------- */
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+
+/* ---------- Pro prices and credits ---------- */
+.pro-price { margin: 24px 0 0; font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); }
+.pro-price b { color: var(--text); font-size: 1.35em; font-stretch: 90%; font-weight: 760; }
+.pro-note { margin: 8px 0 0; color: var(--faint); font-size: 14px; max-width: 40ch; }
+.credits { grid-column: 2; margin: 0; padding: 20px 24px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.credits b { color: var(--text); }
+@media (max-width: 900px) { .credits { grid-column: auto; } }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: calc(860px + 2 * var(--gutter)); margin: 0 auto; padding: clamp(80px, 11vw, 150px) var(--gutter) 0; }
+.faq-list { margin-top: 32px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 20px 0; font-size: clamp(18px, 1.6vw, 20px); font-weight: 620; border-radius: 8px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 12px; height: 12px; border-right: 2px solid var(--amber); border-bottom: 2px solid var(--amber);
+  transform: translateY(-3px) rotate(45deg); transition: transform 200ms var(--ease-out);
+}
+.faq details[open] summary::after { transform: translateY(3px) rotate(-135deg); }
+.faq summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+@media (hover: hover) { .faq summary:hover { color: var(--amber-soft); } }
+.faq details p { margin: 0; padding: 0 0 22px; color: var(--muted); max-width: 64ch; }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size 260ms var(--ease-out), content-visibility 260ms allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+:root { interpolate-size: allow-keywords; }
+.faq-more { margin: 22px 0 0; color: var(--faint); }
+
+/* ---------- Social ---------- */
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.social a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06); color: var(--text); text-decoration: none; font-weight: 600;
+  transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.social a:active { transform: scale(0.97); }
+@media (hover: hover) { .social a:hover { background: rgba(255, 255, 255, 0.12); } }
+.handle { color: var(--text); font-weight: 600; }
+.social-foot { margin: 4px 0 6px; gap: 6px 20px; }
+.social-foot a { min-height: 0; padding: 0; background: none; color: var(--muted); font-weight: 500; }
+@media (hover: hover) { .social-foot a:hover { background: none; color: var(--text); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .faq h2 { animation: heading-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .faq details, .price-card, .credits { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+.pro { row-gap: 20px; }
+@media (max-width: 520px) { .home.has-offer .top { top: 40px; } .home.has-offer .hero { padding-top: 112px; } }

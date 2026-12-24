@@ -6,19 +6,109 @@
 <title>Athro: Workout, Macro &amp; Calorie Coach for iPhone</title>
 <meta name="description" content="Athro is your workout log, food tracker and coach in one app. Train, eat and recover with one plan that connects everything you do.">
 <meta property="og:title" content="Athro: Workout, Macro &amp; Calorie Coach">
-<meta property="og:image" content="https://athro.net/assets/img/icon-512.png">
 <meta property="og:description" content="Your workout log, food tracker and coach in one app.">
+<link rel="canonical" href="https://athro.net/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://athro.net/">
+<meta property="og:site_name" content="Athro">
+<meta property="og:image" content="https://athro.net/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Athro: train, eat and recover with one plan. Workout log, food tracker and coach for iPhone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://athro.net/assets/img/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Athro",
+  "operatingSystem": "iOS 26 or later",
+  "applicationCategory": "HealthApplication",
+  "description": "Athro is your workout log, food tracker and coach in one app. Train, eat and recover with one plan that connects everything you do.",
+  "url": "https://athro.net/",
+  "image": "https://athro.net/assets/img/icon-512.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Adrian Moreno" },
+  "sameAs": ["https://www.tiktok.com/@athrofitness", "https://www.instagram.com/athrofitness/", "https://www.youtube.com/@AthroFitness"]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Athro free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Logging food, macros and workouts is free. Athro Pro adds the AI Trainer and Nutrition Coach, unlimited saved workouts and recipes, full micronutrients, GLP-1 tracking, all-time charts and no ads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which iPhones does it work on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Athro needs iOS 26 or later."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my data stored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "What you log is stored on your iPhone and in your own private iCloud account. We don’t run servers that store your logs, and we can’t see them. Friends and duels need you to be signed in to iCloud."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work with Apple Health?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. With your permission, Athro reads workouts, activity, steps, weight, water, sleep and resting heart rate, and saves workouts, weight, water and nutrition back to Apple Health. Your health data is never used for ads."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I cancel Athro Pro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Subscriptions are managed by Apple. Open iPhone Settings → your name → Subscriptions → Athro Pro → Cancel Subscription. You keep Pro until the end of the period you paid for, and everything you saved stays."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I delete my data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Athro, open Settings → Support → Delete account & data. This removes your Athro data from your iPhone, your private iCloud and your shared Friends records."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who is Athro for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Adults 18 and older. Athro offers general fitness and nutrition guidance and is not medical advice."
+   }
+  }
+ ]
+}
+</script>
 <meta name="theme-color" content="#0a0c11">
-<link rel="preload" href="/assets/fonts/bricolage.woff2?v=4" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage.woff2?v=5" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<script src="/assets/site.js?v=4" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=5">
+<script src="/assets/site.js?v=5" defer></script>
 </head>
-<body class="home">
+<body class="home has-offer">
 <a class="skip" href="#main">Skip to content</a>
 <div class="trail" aria-hidden="true"></div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<a class="offer-bar" id="offer-bar" href="#offer"><span>New Year offer: Pro from $6.99 your first month</span> <span class="offer-bar-end">Ends Jan 31</span></a>
 <header class="top">
   <a class="brand" href="/" aria-label="Athro home"><span class="brand-mark" aria-hidden="true">A</span>Athro</a>
   <nav aria-label="Main">
@@ -136,13 +226,57 @@
     </div>
   </section>
 
+  <section class="offer" id="offer" aria-labelledby="offer-h">
+    <div class="offer-sky" aria-hidden="true">
+      <svg class="burst burst-a" viewBox="-100 -100 200 200"><g>
+        <path d="M0-18V-62M13-13 44-44M18 0H62M13 13 44 44M0 18V62M-13 13-44 44M-18 0H-62M-13-13-44-44"/>
+        <path class="b2" d="M7-17 24-58M17-7 58-24M17 7 58 24M7 17 24 58M-7 17-24 58M-17 7-58 24M-17-7-58-24M-7-17-24-58"/>
+      </g></svg>
+      <svg class="burst burst-b" viewBox="-100 -100 200 200"><g>
+        <path d="M0-18V-62M13-13 44-44M18 0H62M13 13 44 44M0 18V62M-13 13-44 44M-18 0H-62M-13-13-44-44"/>
+        <path class="b2" d="M7-17 24-58M17-7 58-24M17 7 58 24M7 17 24 58M-7 17-24 58M-17 7-58 24M-17-7-58-24M-7-17-24-58"/>
+      </g></svg>
+      <svg class="burst burst-c" viewBox="-100 -100 200 200"><g>
+        <path d="M0-18V-62M13-13 44-44M18 0H62M13 13 44 44M0 18V62M-13 13-44 44M-18 0H-62M-13-13-44-44"/>
+      </g></svg>
+      <svg class="streamers" viewBox="0 0 1200 140" preserveAspectRatio="none">
+        <path d="M0 18 C150 70 300 0 450 40 S750 90 900 30 S1100 10 1200 50"/>
+        <path class="s2" d="M0 52 C180 10 330 90 520 50 S800 0 980 60 S1150 80 1200 30"/>
+      </svg>
+    </div>
+    <div class="offer-inner">
+      <h2 id="offer-h">New Year offer</h2>
+      <p class="lede">Start the year with Athro Pro for less. Intro prices for new subscribers, through January 31.</p>
+      <p class="offer-count" id="offer-count" hidden></p>
+      <div class="offer-cards">
+        <article class="price-card">
+          <span class="ribbon" aria-hidden="true">New Year</span>
+          <h3>Monthly</h3>
+          <p class="price"><b>$6.99</b> first month</p>
+          <p class="was"><s>$12.99 / mo</s> then $12.99 / mo</p>
+          <p class="save">Save 46%</p>
+        </article>
+        <article class="price-card best">
+          <span class="ribbon" aria-hidden="true">New Year</span>
+          <h3>Yearly</h3>
+          <p class="price"><b>$59.99</b> first year</p>
+          <p class="was"><s>$79.99 / yr</s> then $79.99 / yr</p>
+          <p class="save">Save 25%</p>
+        </article>
+      </div>
+      <p class="fine">US prices; the App Store shows your local price. Intro price for new subscribers, once per Apple Account. Renews at the regular price unless you cancel at least 24 hours before renewal. Cancel anytime in your Apple Account settings.</p>
+    </div>
+  </section>
+
   <section class="pro" id="pro" aria-labelledby="pro-h">
     <div class="pro-copy">
       <h2 id="pro-h">Free to use. Pro when you want more.</h2>
-      <p class="lede">Athro Pro is billed monthly or yearly through your Apple Account. Cancel anytime in your Apple Account settings.</p>
+      <p class="lede">Free covers calories, macros and workouts, with 5 saved workouts, 10 saved recipes and 6 months of charts.</p>
+      <p class="pro-price"><b>$12.99</b> a month or <b>$79.99</b> a year</p>
+      <p class="pro-note">US prices, billed through your Apple Account. Cancel anytime in your Apple Account settings.</p>
     </div>
     <ul class="pro-list">
-      <li>AI Trainer and AI Nutrition Coach, with monthly credits</li>
+      <li>AI Trainer and AI Nutrition Coach, with 500 credits a month</li>
       <li>AI photo and recipe import</li>
       <li>Full micronutrient tracking and a nutrition score</li>
       <li>Charts for a full year and all time</li>
@@ -151,6 +285,21 @@
       <li>Cycle-aware calorie targets and PDF progress summaries</li>
       <li>No ads</li>
     </ul>
+    <p class="credits"><b>Need more AI?</b> Add 100 credits for $1.99 at any time. They never expire and stack with your monthly credits.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq-list">
+      <details><summary>Is Athro free?</summary><p>Yes. Logging food, macros and workouts is free. Athro Pro adds the AI Trainer and Nutrition Coach, unlimited saved workouts and recipes, full micronutrients, GLP-1 tracking, all-time charts and no ads.</p></details>
+      <details><summary>Which iPhones does it work on?</summary><p>Athro needs iOS 26 or later.</p></details>
+      <details><summary>Where is my data stored?</summary><p>What you log is stored on your iPhone and in your own private iCloud account. We don’t run servers that store your logs, and we can’t see them. Friends and duels need you to be signed in to iCloud.</p></details>
+      <details><summary>Does it work with Apple Health?</summary><p>Yes. With your permission, Athro reads workouts, activity, steps, weight, water, sleep and resting heart rate, and saves workouts, weight, water and nutrition back to Apple Health. Your health data is never used for ads.</p></details>
+      <details><summary>How do I cancel Athro Pro?</summary><p>Subscriptions are managed by Apple. Open iPhone Settings → your name → Subscriptions → Athro Pro → Cancel Subscription. You keep Pro until the end of the period you paid for, and everything you saved stays.</p></details>
+      <details><summary>How do I delete my data?</summary><p>In Athro, open Settings → Support → Delete account &amp; data. This removes your Athro data from your iPhone, your private iCloud and your shared Friends records.</p></details>
+      <details><summary>Who is Athro for?</summary><p>Adults 18 and older. Athro offers general fitness and nutrition guidance and is not medical advice.</p></details>
+    </div>
+    <p class="faq-more">More answers on the <a href="/support.html">support page</a>.</p>
   </section>
 
   <section class="privacy" aria-labelledby="privacy-h">
@@ -167,6 +316,8 @@
       <a class="btn btn-primary" id="get-app-2" href="#">Get Athro on the App Store</a>
       <p class="soon" id="soon-2" hidden>Coming soon to the App&nbsp;Store</p>
     </div>
+    <p class="close-note">Follow along <span class="handle">@athrofitness</span></p>
+    <nav class="social" aria-label="Athro on social media"><a href="https://www.tiktok.com/@athrofitness" rel="me noopener" target="_blank">TikTok</a><a href="https://www.instagram.com/athrofitness/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.youtube.com/@AthroFitness" rel="me noopener" target="_blank">YouTube</a></nav>
     <p class="close-note">Questions? <a href="mailto:athrofitness@gmail.com">athrofitness@gmail.com</a></p>
   </section>
 </main>
@@ -174,6 +325,7 @@
 <footer>
   <div class="wrap">
     <nav aria-label="Legal"><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/health-data.html">Consumer Health Data Privacy Policy</a><a href="/terms.html">Terms</a></nav>
+    <nav class="social social-foot" aria-label="Athro on social media"><a href="https://www.tiktok.com/@athrofitness" rel="me noopener" target="_blank">TikTok</a><a href="https://www.instagram.com/athrofitness/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.youtube.com/@AthroFitness" rel="me noopener" target="_blank">YouTube</a></nav>
     <p>Athro offers general fitness and nutrition guidance and is not medical advice. Check with your doctor before starting a new diet or exercise program.</p>
     <p>© <span id="year">2026</span> Adrian Moreno</p>
   </div>

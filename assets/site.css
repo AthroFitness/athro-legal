@@ -1,7 +1,7 @@
 /* Athro: alpine night, summit light. Font: Bricolage Grotesque (SIL OFL 1.1, see fonts/OFL.txt). */
 @font-face {
   font-family: "Bricolage Grotesque";
-  src: url("/assets/fonts/bricolage.woff2?v=7") format("woff2");
+  src: url("/assets/fonts/bricolage.woff2?v=8") format("woff2");
   font-weight: 200 800;
   font-stretch: 75% 100%;
   font-display: swap;
@@ -601,5 +601,62 @@ main { overflow-x: clip; }
     .cycle-ring .half { stroke-dasharray: 1; animation: draw linear both; animation-timeline: view(); }
     .cycle-ring .one { animation-range: entry 20% cover 45%; }
     .cycle-ring .two { animation-range: cover 35% cover 55%; }
+  }
+}
+
+/* ---------- Blended section edges ----------
+   Coloured sections paint their colour on a layer that reaches past their edges and fades
+   out, so each colour melts into the night around it instead of stopping at a hard line. */
+:root { --blend: clamp(90px, 12vw, 180px); }
+.plan, .cycle, .offer { position: relative; isolation: isolate; background: none; border-block: 0; }
+.plan::before, .cycle::before, .offer::before {
+  content: ""; position: absolute; z-index: -2; left: 0; right: 0;
+  top: calc(var(--blend) * -1); bottom: calc(var(--blend) * -1);
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 calc(var(--blend) * 2), #000 calc(100% - var(--blend) * 2), transparent 100%);
+  mask: linear-gradient(180deg, transparent 0, #000 calc(var(--blend) * 2), #000 calc(100% - var(--blend) * 2), transparent 100%);
+  pointer-events: none;
+}
+.plan::before { background: var(--amber); }
+.plan-inner { padding-block: clamp(110px, 13vw, 180px); }
+.cycle::before {
+  background:
+    radial-gradient(90% 60% at 70% 18%, rgba(157, 87, 102, 0.55), transparent 70%),
+    radial-gradient(60% 45% at 10% 85%, rgba(157, 87, 102, 0.24), transparent 70%),
+    #120d14;
+}
+.offer { overflow: visible; }
+.offer-sky { overflow: hidden; }
+.offer::before {
+  background:
+    radial-gradient(70% 50% at 50% 92%, rgba(229, 72, 77, 0.28), transparent 70%),
+    radial-gradient(50% 40% at 50% 12%, rgba(245, 207, 122, 0.14), transparent 70%),
+    #0d0a12;
+}
+/* The stars stay on the section itself, fading at the edges too */
+.offer-sky {
+  background:
+    radial-gradient(1.2px 1.2px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 68%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 46% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 78%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 81% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 62%, rgba(255,255,255,.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 84%, rgba(255,255,255,.7) 50%, transparent 51%);
+  -webkit-mask: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+/* Space so a faded edge never sits under text in the next section */
+.plan + .feature, .cycle + .offer, .offer + .pro { padding-top: calc(var(--blend) + 24px); }
+.cycle { margin-top: calc(var(--blend) + 24px); }
+.offer { margin-top: calc(var(--blend) + 24px); }
+footer { border-top: 0; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.025)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The amber light rises as the band arrives instead of a hard clip */
+    .plan { animation: none; }
+    .plan::before { animation: glow-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes glow-in { from { opacity: 0.15; transform: scaleY(0.9); } to { opacity: 1; transform: none; } }
+    .cycle::before, .offer::before { animation: tint-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    @keyframes tint-in { from { opacity: 0; } to { opacity: 1; } }
   }
 }
